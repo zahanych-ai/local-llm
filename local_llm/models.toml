@@ -1,0 +1,46 @@
+# Every model tested, with its llama-server settings. The fields are explained in models.py.
+
+[muse]
+repo = "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
+files = { -m = "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf", -md = "dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf" }
+args = ["-ngld", "99", "--spec-type", "draft-dflash2", "--spec-draft-n-max", "10"]
+sampling = { temperature = 1.0, top_p = 0.95, top_k = 64 }
+slots = 3
+context = 98304
+vram_mib = 14900
+
+[muse-q4]
+repo = "unsloth/Muse-Glimmer-1.5-30B-GGUF"
+files = { -m = "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf" }
+args = []
+sampling = { temperature = 1.0, top_p = 0.95, top_k = 64 }
+slots = 2
+context = 65536
+vram_mib = 15900
+
+[inkling]
+repo = "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
+files = { -m = "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf", -md = "dspark-Inkling-2-Mini-Q8_0.gguf" }
+args = ["-ngld", "99", "--spec-type", "draft-dspark", "--spec-draft-n-max", "2"]
+sampling = { temperature = 1.0, top_p = 1.0, top_k = 0, min_p = 0 }
+slots = 2
+context = 65536
+vram_mib = 14700
+
+[qwen4]
+repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+files = { -m = "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf", --ple = "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf" }
+args = ["--load-mode", "mmap", "--lazy-mode", "on", "-ot", "per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0"]
+sampling = { temperature = 1.0, top_p = 0.95, top_k = 20, min_p = 0 }
+slots = 1
+context = 65536
+vram_mib = 15900
+
+[qwen4-q4]
+repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+files = { -m = "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf", --ple = "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf" }
+args = ["--load-mode", "mmap", "--lazy-mode", "on", "-ot", "per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0", "-ncmoe", "14", "-t", "8"]
+sampling = { temperature = 1.0, top_p = 0.95, top_k = 20, min_p = 0 }
+slots = 1
+context = 65536
+vram_mib = 15200

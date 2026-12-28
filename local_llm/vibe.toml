@@ -1,0 +1,24 @@
+# Copied to ~/.config/local-llm/vibe on first use. Switch models inside Vibe with /model.
+active_model = "muse-low"
+enable_telemetry = false
+enable_update_checks = false
+
+[[providers]]
+name = "local"
+api_base = "http://127.0.0.1:8090/v1"
+
+[[models]]
+name = "muse"
+provider = "local"
+alias = "muse-low"
+temperature = 1.0
+thinking = "low"
+auto_compact_threshold = 98304
+
+[[models]]
+name = "muse"
+provider = "local"
+alias = "muse-high"
+temperature = 1.0
+thinking = "high"
+auto_compact_threshold = 98304

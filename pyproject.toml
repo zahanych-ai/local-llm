@@ -1,0 +1,13 @@
+[project]
+name = "local-llm"
+version = "1.0.0"
+description = "A local coding model for one laptop, and the benchmark that chose it"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+# The models saw repo/ exactly as it is, and reference/ differs from it only where it fixes something.
+extend-exclude = ["tasks/repo_fix/repo", "tasks/repo_fix/reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]

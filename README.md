@@ -7,6 +7,7 @@
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12+-blue" alt="Python 3.12 or newer" /></a>
   <a href="https://github.com/ggml-org/llama.cpp"><img src="https://img.shields.io/badge/llama.cpp-b13731-blue" alt="llama.cpp b13731" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" /></a>
 </p>
 
 > [!TIP]
@@ -201,3 +202,8 @@ compare with the old ones.
   [Unsloth](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF).
 - [bubblewrap](https://github.com/containers/bubblewrap) keeps the code of the models
   away from the computer.
+
+## Licensing
+
+The code is under the [MIT License](LICENSE). The models and engines are not part of this
+repository; each has its own license.

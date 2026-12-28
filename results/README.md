@@ -1,6 +1,6 @@
 # Results
 
-Measured on 27 and 28 December 2026 on a laptop with an RTX 5080 (16 GB, 130 W), 30 GB of RAM and Ubuntu 24.04. Every run is in [coding.jsonl](coding.jsonl) and [speed.jsonl](speed.jsonl).
+Measured on a laptop with an RTX 5080 (16 GB, 130 W), 30 GB of RAM and Ubuntu 24.04. Every run is in [coding.jsonl](coding.jsonl) and [speed.jsonl](speed.jsonl).
 
 **Muse in 3-bit won.** It scored highest, never ran out of tokens, and its code was the best in a blind review. Qwen4 writes up to three times as fast but fails more than half of the tasks.
 
@@ -17,7 +17,7 @@ One number per run.
 | Qwen4 35B-A3B, 4.5-bit | | | 2, 4, 4 |
 
 - The limit was 24,000 output tokens per request, and 48,000 in the last column. That column used `xhigh` effort, except for Inkling, which used `high`.
-- The Qwen4 row covers four engines, which made no clear difference to its scores. It leaves out two runs with three requests at once (1 and 2 passed).
+- Every score is from llama.cpp, except in the row of the 3-bit Qwen4. That one covers four engines, which made no clear difference. It leaves out two runs with three requests at once (1 and 2 passed).
 - The smaller limit cut Qwen4 off in 8 of 11 runs and Inkling in 3 of 4, but doubling it hardly raised their scores.
 - Seven tasks is a small set. Trust the order more than the exact numbers.
 - `sql_split` is stricter than its prompt: it expects `a$b$c` to be one identifier, as in PostgreSQL. This is the same for every model.

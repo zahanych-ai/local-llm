@@ -39,10 +39,16 @@ without network. The models are:
 
 - **Muse.** Muse Glimmer 1.5 30B in 3-bit, with a small second model that guesses
   ahead and makes it faster.
-- **Inkling.** Inkling 2 Mini in 3-bit, with such a helper too.
+- **Inkling.** Inkling 2 Mini 26B-A3B in 3-bit, with such a helper too. The size is not
+  part of its official name.
 - **Qwen4.** Qwen4 35B-A3B in 3-bit, with a helper too.
 - **Qwen4, larger file.** The same model in 4.5-bit. Part of it does not fit on the
   graphics card and runs on the processor.
+
+In a size such as 26B-A3B, the first number is all weights of the model, in billions. The
+second is those that it uses for each token. Muse uses all of its weights every time,
+which makes it slower. The names are rounded, so the table below gives the
+weights counted in the files.
 
 An inference engine is the program that runs a model. We chose llama.cpp because it is the
 simplest to set up, and tried three others: Strata, Magnitude and Seppia.
@@ -61,6 +67,8 @@ Every number in this table is from llama.cpp, on a laptop with an RTX 5080 (16 G
 | | Muse | Muse, 4-bit | Inkling | Qwen4 | Qwen4, larger file |
 | --- | --- | --- | --- | --- | --- |
 | Runs at `high` effort or more | 3 | 1 | 3 | 3 | 3 |
+| Weights in the file, in billions | 28 | 28 | 26 | 36 | 36 |
+| Weights used for each token, in billions | 28 | 28 | 3 | 4 | 4 |
 | **Tasks right in every run, of 7** | **6** | 6 | 2 | 2 | 2 |
 | Attempts right | 19 of 21 | 6 of 7 | 13 of 21 | 11 of 21 | 10 of 21 |
 | Attempts right with `low` effort | 17 of 28 | 4 of 7 | 9 of 14 | 10 of 21 | not run |

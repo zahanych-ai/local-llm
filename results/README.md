@@ -12,7 +12,7 @@ One number per run.
 |---|---|---|---|
 | **Muse Glimmer 1.5 30B, 3-bit** | 4, 4, 5, 4 | **6, 7** | **6** |
 | Muse Glimmer 1.5 30B, 4-bit | 4 | 6 | |
-| Inkling 2 Mini, 3-bit | 5, 4 | 5, 4 | 4 |
+| Inkling 2 Mini 26B-A3B, 3-bit | 5, 4 | 5, 4 | 4 |
 | Qwen4 35B-A3B, 3-bit | 4, 3, 3, 2, 5 | 3, 3, 3, 3 | 5, 2, 4 |
 | Qwen4 35B-A3B, 4.5-bit | | | 2, 4, 4 |
 
